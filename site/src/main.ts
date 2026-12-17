@@ -24,7 +24,7 @@ const screenshots: Record<string, string> = {
     overview: overviewImageJa, handles: handlesImageJa, lipSync: lipSyncImageJa,
     variants: variantsImageJa, live: liveImageJa, stream: streamImageJa,
   },
-}[language];
+}[language === 'ko' ? 'en' : language];
 for (const image of document.querySelectorAll<HTMLImageElement>('img[data-screenshot]')) {
   image.src = screenshots[image.dataset.screenshot!];
   const link = image.closest('a');
