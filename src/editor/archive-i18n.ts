@@ -40,4 +40,28 @@ const zh: typeof en = {
   playbackOnly: '缺少原图：仅支持播放，无法编辑或重新生成图层。',
   playbackBadge: '仅播放', imported: '已导入：', noSourceHelp: '即使不包含原图，文件仍保留图层图像。',
 };
-export const archiveText = { en, ja, zh };
+const ko: typeof en = {
+  exportTitle: "내보내기",
+  mediaTab: "이미지와 영상",
+  exportButton: ".mavatar 내보내기",
+  saveExport: "저장하고 내보내기",
+  includeSource: "원본 이미지 포함",
+  sourceHelp: "나중에 스튜디오에서 아바타를 편집하려면 원본 일러스트를 포함하세요.",
+  savedHelp: "저장된 리그, 생성한 레이어, 표정 이미지를 내보냅니다.",
+  originalHelp: "원래 파일을 내보냅니다. 읽기 전용 화면에서 편집한 내용은 포함하지 않습니다.",
+  saveHelp: "내보내기 전에 현재 편집 내용을 저장합니다.",
+  rebuildHelp: "윤곽선이 바뀌었습니다. 편집 내용을 내보내기 전에 레이어를 다시 만드세요.",
+  exportUnavailable: "내보내려면 로컬 개발 서버나 브라우저에서 연 폴더가 필요합니다.",
+  importTitle: ".mavatar 가져오기",
+  importHelp: "파일을 선택하거나 여기로 끌어다 놓으면 로컬 프로젝트가 생성됩니다.",
+  importUnavailable: "가져오려면 로컬 개발 서버(npm run dev)가 필요합니다.",
+  archiveFile: "아바타 아카이브 파일",
+  busy: "처리 중…",
+  failed: "아바타 파일을 처리하지 못했습니다.",
+  dismiss: "닫기",
+  playbackOnly: "원본 이미지가 없어 재생만 가능합니다. 편집과 레이어 재생성은 지원하지 않습니다.",
+  playbackBadge: "재생 전용",
+  imported: "가져옴:",
+  noSourceHelp: "원본 이미지를 빼도 생성한 레이어 이미지는 파일에 남습니다.",
+};
+export const archiveText = { en, ja, zh, ko };

@@ -1,3 +1,4 @@
+@import '../../assets/fonts/korean.css';
 :root {
   --ink: #243348; --muted: #64758a; --canvas: #edf1f5; --surface: #fff;
   --line: #d7dfe8; --accent: #2563eb; --accent-soft: #edf3ff;
