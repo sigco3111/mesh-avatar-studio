@@ -14,7 +14,7 @@ const repository = fromHere('..').replace(/\\/g, '/').replace(/\/$/, '');
 const base = '/mesh-avatar-studio/';
 // External mesh-avatar-element embeds use this path as their default src; keep it stable.
 const avatarFile = 'miko.mavatar';
-const publishedUrl = `https://shinshin86.github.io${base}`;
+const publishedUrl = `https://sigco3111.github.io${base}`;
 
 function socialImage(): Plugin {
   return {
@@ -97,11 +97,14 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: {
       input: {
-        en: fromHere('./index.html'),
+        ko: fromHere('./index.html'),
+        en: fromHere('./en/index.html'),
         ja: fromHere('./ja/index.html'),
         play: fromHere('./play/index.html'),
+        'en-play': fromHere('./en/play/index.html'),
         'ja-play': fromHere('./ja/play/index.html'),
         embed: fromHere('./embed/index.html'),
+        'en-embed': fromHere('./en/embed/index.html'),
         'ja-embed': fromHere('./ja/embed/index.html'),
       },
       output: { banner: `/*! fflate\n${fflateLicense}\n*/` },
