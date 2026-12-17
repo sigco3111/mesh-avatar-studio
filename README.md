@@ -1,279 +1,64 @@
-# Mesh Avatar Studio
+# 메시 아바타 스튜디오
 
-[日本語](README.ja.md) · [简体中文](README.zh.md)
+일러스트 한 장에서 눈을 깜빡이고, 입을 움직이고, 고개를 돌리는 2D 메시 아바타를 만드는 도구입니다. 코딩 에이전트로 리그와 레이어를 준비하고, 로컬 편집기에서 윤곽과 움직임을 다듬습니다. 결과물은 `.mavatar`로 저장해 웹 앱에 삽입하거나 방송에 사용할 수 있습니다.
 
-Turn a single illustration into an animated 2D mesh avatar: it blinks, talks, turns its head,
-breathes and sways its hair. A coding agent prepares the avatar from your image; you fine-tune
-it in a local editor with a live preview.
+**[한국어 웹 데모](https://sigco3111.github.io/mesh-avatar-studio/)** · **[브라우저 플레이어](https://sigco3111.github.io/mesh-avatar-studio/play/)** · **[HTML 삽입 체험](https://sigco3111.github.io/mesh-avatar-studio/embed/)**
 
-See it move on the [landing page](https://shinshin86.github.io/mesh-avatar-studio/).
-To move it with your own face and voice without installing anything, open the
-[Player](https://shinshin86.github.io/mesh-avatar-studio/play/) in Chrome or Edge.
+[English](README.en.md) · [日本語](README.ja.md) · [简体中文](README.zh.md) · [원작 저장소](https://github.com/shinshin86/mesh-avatar-studio)
 
-> For agents: if you were given this repository and asked to create an avatar from an illustration,
-> read [skills/create-avatar/SKILL.md](skills/create-avatar/SKILL.md) and follow it.
+## 브라우저에서 바로 체험
 
-![The editor with the Miko sample](docs/images/en/01-overview.png)
+- 메인 데모에서 **미소**, **놀람**, **윙크**로 표정을 바꿔 보세요. **말하기**는 입 모양만 움직이며 소리가 나지 않습니다.
+- **플레이어**에서 샘플 미코를 움직이거나 내 `.mavatar`를 엽니다. 카메라로 얼굴을 추적하거나 마이크로 입 모양을 움직일 수 있습니다. 카메라 영상, 마이크 음성, 가져온 아바타 파일은 브라우저 밖으로 업로드되지 않습니다.
+- 플레이어에서 숫자 키 `1`~`8`은 표정, `Shift`+`1`~`8`은 저장한 조명 프리셋을 바꿉니다. 모바일에서는 화면의 조작 버튼을 누르세요.
+- OBS에서는 플레이어의 아바타 화면을 **창 캡처**로 가져올 수 있습니다. 창 캡처에서 투명 배경을 유지할 수 없으므로 필요한 경우 초록색이나 파란색 배경과 크로마키를 사용하세요.
+- GitHub Pages에는 메인 데모, 플레이어, HTML 삽입 체험이 올라갑니다. 프로젝트 폴더에 접근하는 **전체 편집기와 로컬 방송 모드**는 아래 방법으로 실행합니다.
 
-## Try the sample
+## 실행 화면
 
-Requires Node.js 22.17+ and Git.
+![한국어 웹 데모에서 미코의 표정을 바꾸는 화면](docs/images/ko-landing.png)
+
+![한국어 브라우저 플레이어에서 미코를 조작하는 모바일 화면](docs/images/ko-player-mobile.png)
+
+![로컬 한국어 편집기에서 리그와 실시간 미리보기를 함께 보는 화면](docs/images/ko-editor.png)
+
+## 로컬에서 편집기 실행
+
+**Node.js 22.17 이상**과 **Git**이 필요합니다. 원작 설치 명령 대신 아래 저장소를 복제해야 이 한국어판이 설치됩니다.
 
 ```sh
-npx create-mesh-avatar-studio
+git clone https://github.com/sigco3111/mesh-avatar-studio.git
 cd mesh-avatar-studio
+npm ci
+npm run doctor
 npm run dev
 ```
 
-The first command downloads the repository, installs its packages and checks the tools
-Studio needs. If you cloned the repository yourself, run `npm install`, then
-`npm run doctor` for the same check. Only Node.js is needed for the editor and the Live
-page. uv and Python rebuild layers, and Playwright Chromium renders the motion review when
-an agent creates an avatar; the check warns about each one that is missing.
+터미널에 표시되는 주소(예: `http://127.0.0.1:5173/`)를 여세요. 샘플 미코는 읽기 전용입니다. 편집 후 **복사하고 편집 계속하기**를 선택하면 별도의 프로젝트에서 작업할 수 있습니다. 레이어 재생성에는 `uv`와 Python이 필요하고, 에이전트가 포즈를 미리 검토할 때는 Playwright Chromium을 사용합니다. `npm run doctor`가 누락된 도구를 알려줍니다.
 
-Open the URL printed in the terminal (for example `http://127.0.0.1:5173/`). The editor opens
-the bundled sample, Miko in a qipao. Pick a part on the left, drag its dots on the image and
-watch the preview on the right. The sample is read-only; when you change it, choose
-**Copy and keep editing** to continue in your own copy.
+### 작업 순서
 
-### Using Windows
+1. 투명 배경의 정면 PNG를 준비하고, Codex나 Claude Code에 [에이전트 가이드](docs/agent-guide.md)를 따라 리그와 레이어를 만들도록 요청합니다. 새 프로젝트는 `projects/` 아래에 둡니다.
+2. 편집기에서 프로젝트를 열어 왼쪽에서 파츠를 고르고, 원본 이미지의 조절점을 움직인 뒤 오른쪽 미리보기에서 확인합니다. 윤곽을 바꾸면 **저장하고 레이어 다시 만들기**를 실행하세요.
+3. **포즈 테스트**, **립싱크**, **교체 이미지** 도구에서 동작과 표정을 다듬습니다. 텍스트 립싱크 엔진은 원작과 같이 일본어 히라가나·가타카나 입력을 사용하며, 한글 텍스트 립싱크나 음성 합성은 추가하지 않았습니다.
+4. **.mavatar 내보내기**를 선택합니다. 나중에 다시 편집하려면 원본 이미지를 포함하세요. 로컬 **방송** 화면에서는 OBS용 주소를 브라우저 소스로 사용할 수 있습니다.
 
-Use `git clone` to download the repository when possible. If you use a ZIP, open its
-Properties in File Explorer and select **Unblock**, if shown, before extracting it.
+## 개발 구조
 
-Create `projects/` yourself under your Windows account before asking an agent to work in it
-(`npx create-mesh-avatar-studio` creates it for you).
-Folders created by another account or an agent running in a sandbox can have permissions
-that prevent the editor from reading them. If a project cannot be read, use the folder's
-**Properties → Security** settings to grant your account access to the whole project,
-including its files and subfolders through permission inheritance.
+| 경로 | 역할 |
+| --- | --- |
+| `src/editor/` | React·TypeScript 로컬 편집기와 리그 조절 UI |
+| `src/live/`, `src/lighting/` | 카메라·마이크 기반 동작, 표정, 조명, OBS 송출 |
+| `src/server/` | 개발 서버 전용 로컬 프로젝트와 방송 연결 |
+| `packages/runtime/` | 브라우저에서 아바타를 움직이는 WebGL 런타임 |
+| `packages/element/`, `packages/react/` | HTML 웹 컴포넌트와 React 래퍼 |
+| `site/` | Vite로 빌드하는 한국어 기본 웹 데모, 플레이어, 삽입 체험 |
+| `skills/create-avatar/` | 에이전트용 제작 절차. 원문 유지 |
 
-## How it works
+`npm run build`는 로컬 앱의 프로덕션 빌드를, `npm run build:site`는 Pages용 `site/dist/`를 생성합니다. 런타임 API, 프로젝트 파일명, 리그 필드 키는 원작과 동일합니다. 자세한 내용은 [아바타 파일 형식](docs/format.md), [리그 필드](docs/rig-fields.md), [런타임 문서](packages/runtime/README.md)를 참고하세요.
 
-Making an avatar from your own illustration takes four steps. Steps 1 and 4 are done by a
-coding agent (Claude Code or Codex) working in this repository; steps 2 and 3 happen in the
-editor.
+## 원작과 라이선스
 
-### 1. Ask your agent to create the avatar
-
-Open Claude Code or Codex in this repository folder and give it your illustration:
-
-> Create an avatar from this image following docs/agent-guide.md: `/path/to/your-image.png`
-
-The agent follows [the agent guide](docs/agent-guide.md): it checks how accurately it reads
-coordinates, places the rig on zoomed grids, cuts the image into layers and reviews the
-avatar in fixed poses. The project is saved in `projects/<name>/`, which is never committed.
-Best results come from a front-facing, head-and-shoulders PNG with a transparent background.
-When no project is open, the editor shows this request ready to copy.
-
-![The request for a new avatar](docs/images/en/06-new-project.png)
-
-Recommended setups:
-
-| Agent | Model |
-|---|---|
-| Claude Code | Claude Opus 5.5 |
-| Codex | GPT-6.1 Sol |
-| Antigravity | Gemini 4 Neon |
-
-#### One command with Codex
-
-With the [Codex CLI](https://github.com/openai/codex) installed and signed in, one command
-creates the project, has Codex follow the agent guide without questions and opens the editor
-on the result:
-
-```sh
-npm run create -- /path/to/your-image.png
-```
-
-Codex also draws closed eyes, mouth shapes and expressions with OpenAI image generation, and
-first closes an open mouth in the illustration so the avatar rests with it closed. This sends
-the image and masks to OpenAI, so the command asks first; add `--yes` to agree in advance, or
-`--no-variants` to keep everything on your machine. It usually takes tens of minutes. Codex writes its notes to `projects/<name>/HANDOVER.md`. It runs with
-`--approve-for-me`, so its requests to run tools outside its sandbox, such as Chromium for the
-pose review, are reviewed automatically instead of by you. `npm run create -- --help` lists the
-options.
-
-Without an illustration, `--random` has Codex draw a new anime-style girl first and builds the
-avatar from her. Her looks are chosen at random; `--prompt` describes what you want instead,
-and `--seed` repeats the same random choices. The drawing is kept in `work/random/`, and the
-choices in `projects/<name>/work/character.json`.
-
-```sh
-npm run create -- --random
-npm run create -- --random --prompt "silver short hair, school uniform"
-```
-
-#### From your phone with a cloud agent
-
-Send one illustration to an agent with its own cloud computer, such as Dot, Muse or Grok Bot,
-and ask it to create an avatar and, where supported, a page you can open on your phone.
-Attach the image and send:
-
-```text
-Create an avatar from this image with https://github.com/shinshin86/mesh-avatar-studio
-```
-
-See [Create an avatar with a cloud agent](docs/cloud-agents.md) for a more detailed message and what has been tried.
-
-### 2. Open the project and check it
-
-Start the editor (`npm run dev`), choose **Open project** and pick your project from the list.
-The pencil next to a project renames it, together with its folder under `projects/`.
-If the avatar has overlay layers such as glasses (`built/overlays/`), the preview lists them
-under **Overlays** so you can switch them on and off.
-In the preview, use **Pose test** to turn and tilt the head and close the eyes. In **Lip sync**,
-choose a mouth style and try it with kana text. Open **Fine-tune** to adjust movement, size
-and closing, or preview a local audio file.
-
-![Lip sync check](docs/images/en/03-lip-sync.png)
-
-### 3. Fix what looks wrong by dragging
-
-Select a part on the left. Its dots are highlighted on the image; drag them to fix the
-placement. The preview follows your changes immediately. Some values also decide how the image
-is cut into layers: eye and hand outlines, and the head, hair and bun areas used for the hair
-mask. After changing those, a banner appears; choose **Save and rebuild layers** there. It takes
-a few seconds.
-
-![Editing the eye outline](docs/images/en/02-edit-handles.png)
-
-![Rebuilding layers after changing an outline](docs/images/en/04-rebuild.png)
-
-Zoom with a pinch or Ctrl/Cmd+scroll, pan with two fingers or by dragging empty space, and use
-**Fit selected part** to jump to the current part.
-
-### 4. Get drawn eyes and mouths
-
-Without drawings, the eyes and mouth move by mesh deformation alone. Drawn closed eyes and
-vowel mouths make blinking and talking look much more natural. In **Drawn variants**, check
-**Eyes**, **Mouth** or both, copy the message and paste it into Codex opened in this
-repository folder. Codex draws them with its built-in image generation and imports them; the
-editor reloads them automatically. (Claude Code cannot generate images; its message prepares
-the masks and prompts for you to hand to an image generator.)
-
-**Expressions** is optional: it adds drawn sad and surprised eyes and closed angry and sad
-mouths. The avatar switches to them for those expressions and emotion tags and still blinks
-and speaks; avatars without them look the same as before.
-
-![Requesting drawn mouths](docs/images/en/05-variants.png)
-
-## Share your avatar
-
-Open **Export** in the Studio header and choose the **.mavatar** tab to download one file
-containing the saved rig, built layers, drawn expressions and avatar metadata. **Include source image** is on by
-default so the recipient can edit it in Studio. If you have unsaved edits, use **Save and
-export**. If you change outlines, rebuild the layers first. Read-only views export the original files.
-
-Use **Images & video** in the same menu to download a PNG, a ZIP of all eight expressions,
-or a WebM video. See [media export settings](docs/reference.md#export-images-and-video).
-
-In **Open project**, choose **Import .mavatar** or drop the file there. Studio creates a new
-folder under `projects/`, using a new name if one already exists. Import requires `npm run dev`
-and accepts archives up to 128 MiB. Without the source image, the imported avatar can play but
-cannot be edited or rebuilt. Omitting the source does not remove the built images.
-See the [avatar format](docs/format.md) for the file contents.
-
-## Live and streaming
-
-![The Live page](docs/images/en/07-live.png)
-
-Open your project in the editor and choose **Live**. Start the camera, face forward with
-relaxed eyes and a closed mouth, then choose **Calibrate**. You can adjust mirroring,
-sensitivity and smoothing, or enable microphone lip sync. Camera video and microphone
-audio stay on your machine; only numeric avatar motion values reach the stream view.
-
-**Track body movement (experimental)** is off by default. While it is off, only the face
-is tracked, as before. When it is on, Live also uses visible shoulders, hips,
-elbows and wrists, and lists what the loaded avatar follows: the upper body always, legs
-and arms only when its rig sets them up. Body points from a webcam are less stable than
-the face, so expect some extra sway, especially in skirts and other cloth. See
-[Full-body tracking](docs/reference.md#full-body-tracking-experimental).
-
-Choose a background and **Copy OBS URL**, or **Open stream view in a new tab** to check it first. Keep the Live page open and add the URL as an
-OBS **Browser Source**, for example at **1080 × 1080**. The transparent background works
-directly in OBS. For other capture software, choose green and apply a chroma key.
-Both pages use the local development server (`npm run dev`). The stream view shows idle
-motion when the Live page stops sending updates.
-
-Optional **Lighting** adds shading that follows a light you drag over the avatar. It is off
-by default; open its section near the bottom of the Live page, or below the preview in the
-editor. The OBS URL includes the lighting settings. See [Lighting](docs/reference.md#lighting).
-
-If the avatar has overlay layers such as glasses (`built/overlays/`), the **Overlays** section
-of the Live page switches them on and off. The stream view follows at once, and the OBS URL
-includes the overlays that are shown.
-
-Keep the Live page open in its own window. Open the OBS URL inside OBS or in another
-tab; do not paste it into the tab running Live. If the page reports that tracking has
-stopped or slowed while hidden, bring its window to the front.
-
-![The stream view with a green background](docs/images/en/08-stream.png)
-
-Switch expressions such as a smile, surprise or a wink with the **Expression** buttons or
-keys **1**–**8** while tracking continues. A Stream Deck button or a keyboard shortcut can
-switch them while another app such as OBS is in front; macOS Shortcuts keys do not work in
-every app ([details](docs/reference.md#switching-expressions-from-other-apps)).
-
-Save up to eight lighting setups, such as a red light from below for a horror game, as
-presets, and switch them with **Shift**+**1**–**8** or the same kind of shortcut
-([details](docs/reference.md#lighting-presets)).
-
-The camera is optional: with only the microphone on, the avatar keeps its idle motion and
-your voice moves the mouth. To appear as the avatar in Zoom, Google Meet and similar apps, use
-OBS's Virtual Camera ([steps](docs/reference.md#video-calls)).
-
-Stream view options, troubleshooting and privacy details are in the
-[reference](docs/reference.md#live-and-streaming).
-
-### Without installing anything
-
-The [Player](https://shinshin86.github.io/mesh-avatar-studio/play/) runs face tracking,
-microphone lip sync, expressions and lighting entirely in the browser. Open the sample or
-your own `.mavatar` file; nothing is uploaded. It has no stream URL: choose **Open avatar
-window** (Chrome or Edge) and add that window to OBS with **Window Capture** on a green
-background and a Chroma Key filter. Transparency, the OBS Browser Source and switching
-expressions from other apps need Studio's Live page.
-
-## Experimental native runtime
-
-A Rust runtime, PNG renderer and transparent macOS desktop avatar are available in
-[the native guide](native/README.md). They load the same `.mavatar` files and built
-project folders as the JavaScript runtime. The native version is experimental;
-its APIs and controls may change.
-
-## Releases
-
-For changes to `mesh-avatar`, run `npm run changeset` and include the generated file in your
-PR. On `main`, GitHub Actions opens or updates a `chore: version packages` PR with the next
-version and changelog; merging it publishes `mesh-avatar` to npm with provenance. The Studio
-root package stays private. Publishing uses npm trusted publishing: on npmjs.com, add a trusted publisher for
-`mesh-avatar` that names this repository and the `release.yml` workflow; no npm token is stored
-in the repository. A publish that npm cannot match to a trusted publisher waits in the
-Staged Packages tab until a maintainer approves it with 2FA. In repository
-Settings → Actions → General, enable **Allow GitHub Actions to create and approve pull requests**
-so the workflow can open version PRs. Run `npm run e2e`
-locally before opening a PR; CI runs the other checks and does not install Playwright browsers.
-
-## More
-
-- [Agent guide](docs/agent-guide.md): the step-by-step procedure agents follow
-- [Cloud agents](docs/cloud-agents.md): create an avatar from your phone and view it on a page
-- [Reference](docs/reference.md): projects, building layers by hand, all editor controls, tests
-- [Rig fields](docs/rig-fields.md): what every value in `rig.json` means
-- [Avatar format](docs/format.md): folder and `.mavatar` layouts, metadata and validation
-
-## License
-
-The code is released under the [MIT License](LICENSE).
-
-The sample character Miko (`samples/miko-qipao/`) is not covered by the MIT License. Miko is the
-character of AITuber OnAir, © Yuki Shindo (AITuber OnAir), and her images are provided under the
-[Miko Character Usage Guidelines](https://miko.aituberonair.com/#terms); see
-[samples/miko-qipao/MIKO_ASSET_TERMS.md](samples/miko-qipao/MIKO_ASSET_TERMS.md). They may be used
-and modified as part of your own works, but not redistributed on their own or as an asset
-collection. This project is not an official AITuber OnAir product.
-
-Face tracking and the experimental body tracking use [MediaPipe](https://github.com/google-ai-edge/mediapipe)
-(`@mediapipe/tasks-vision` and the Face Landmarker and Pose Landmarker lite models in `vendor/mediapipe/`), © The MediaPipe Authors, licensed under the
-Apache License 2.0; see [vendor/mediapipe/LICENSE](vendor/mediapipe/LICENSE).
+- 원작: [shinshin86/mesh-avatar-studio](https://github.com/shinshin86/mesh-avatar-studio), 코드: [MIT License](LICENSE) (© Yuki Shindo).
+- 미코는 AITuber OnAir의 캐릭터입니다. © Yuki Shindo (AITuber OnAir). 샘플 이미지에는 MIT가 아닌 [미코 캐릭터 이용 지침](https://miko.aituberonair.com/#terms)이 적용됩니다. 이 프로젝트와 함께 사용할 수 있지만 소재 단독 또는 소재 모음으로는 재배포할 수 없습니다. 이 한국어판은 비공식 포크입니다.
+- 얼굴·몸 추적: [MediaPipe](https://github.com/google-ai-edge/mediapipe) ([Apache License 2.0](vendor/mediapipe/LICENSE)). 한글 글꼴: Noto Sans KR 기반 한글 서브셋 ([SIL Open Font License 1.1](assets/fonts/OFL.txt)).
