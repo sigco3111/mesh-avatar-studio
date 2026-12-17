@@ -1,4 +1,4 @@
-export type PlayerLanguage = 'en' | 'ja';
+export type PlayerLanguage = 'en' | 'ja' | 'ko';
 
 const en = {
   title: 'Player',
@@ -74,4 +74,41 @@ const ja: typeof en = {
   expressionHint: 'この画面かアバターウィンドウを操作している間は、キー1〜8で表情を切り替えられます。通常に戻すときはキー1を押します。',
 };
 
-export const playerText = { en, ja };
+const ko: typeof en = {
+  title: "플레이어",
+  home: "메시 아바타 스튜디오 홈",
+  otherLanguage: "日本語",
+  intro: "카메라와 마이크로 메시 아바타를 움직여 보세요. 설치 없이 브라우저에서 바로 실행됩니다.",
+  avatar: "아바타",
+  sample: "미코 (샘플)",
+  open: ".mavatar 파일 열기",
+  useSample: "샘플로 돌아가기",
+  dropHint: ".mavatar 파일을 이 페이지에 끌어다 놓아도 됩니다.",
+  makeOwn: "메시 아바타 스튜디오에서 내 아바타 만들기",
+  loading: "아바타를 불러오는 중…",
+  ready: "아바타 준비 완료",
+  loadError: "파일을 열지 못했습니다. 메시 아바타 스튜디오에서 내보낸 .mavatar 파일을 선택하세요.",
+  tooLarge: "파일 크기가 128 MiB를 넘습니다.",
+  dropHere: ".mavatar 파일을 놓아서 열기",
+  background: "배경",
+  none: "없음 (미리보기 전용)",
+  bgHintNone: "창 캡처에서는 투명 배경을 유지할 수 없습니다. OBS에서는 초록색이나 파란색을 선택하세요.",
+  bgHintChroma: "OBS에서 캡처에 크로마키 필터를 추가하고 같은 색을 지정하세요.",
+  bgHintCustom: "OBS에서 캡처에 색상 키 필터를 추가하고 이 색을 지정하세요.",
+  show: "OBS에서 사용",
+  showHelp: "아바타를 별도 창으로 연 다음 OBS의 창 캡처로 추가하세요. macOS에서는 macOS 화면 캡처를 창 모드로 사용합니다.",
+  popOut: "아바타를 새 창에서 열기",
+  popIn: "아바타 창 닫기",
+  popped: "아바타가 별도 창에 표시됩니다.",
+  popOutUnsupported: "별도 창은 Chrome 또는 Edge에서 지원합니다. 대신 ‘이 창에 아바타만 표시’를 사용하세요.",
+  fullWindow: "이 창에 아바타만 표시",
+  exitFullWindow: "Esc 키를 누르거나 화면을 클릭해 조작 패널로 돌아갑니다.",
+  keepVisible: "아바타 창이 화면에 보이도록 두세요. 최소화되거나 다른 창에 완전히 가려지면 브라우저가 그리기를 멈춥니다.",
+  privacy: "모든 처리는 이 브라우저 안에서 이루어집니다. 아바타 파일, 카메라 영상, 마이크 음성을 업로드하지 않습니다.",
+  credit: "미코 © Yuki Shindo (AITuber OnAir).",
+  terms: "이용 지침",
+  presetHint: "‘저장’은 현재 조명을 해당 슬롯에 저장합니다. 이 페이지나 아바타 창이 활성화된 상태에서 Shift+1~8로 프리셋을 불러올 수 있습니다.",
+  expressionHint: "이 페이지나 아바타 창이 활성화된 상태에서 숫자 키 1~8로 표정을 바꾸고 1로 기본 표정으로 돌아갑니다.",
+};
+
+export const playerText = { en, ja, ko };

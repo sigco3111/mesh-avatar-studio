@@ -1,3 +1,4 @@
+@import '../../../assets/fonts/korean.css';
 .player-app .live-header a { font-size: 13px; text-decoration: none; }
 .player-app .live-header a:hover { text-decoration: underline; }
 .player-language { flex-shrink: 0; }

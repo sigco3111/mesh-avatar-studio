@@ -204,12 +204,12 @@ export function PlayerApp({ language }: { language: PlayerLanguage }) {
   const cameraActive = cameraState === 'starting' || cameraState === 'running';
   const status = cameraState === 'running' ? tracking ? 'tracking' : 'lost' : cameraState;
   const sourceName = source.kind === 'sample' ? t.sample : source.file.name;
-  const otherLanguage = language === 'ja' ? '../../play/' : '../ja/play/';
+  const otherLanguage = language === 'ja' ? '../../en/play/' : language === 'ko' ? '../ja/play/' : '../../ja/play/';
   const canPopOut = !!pictureInPicture();
   const stageBackground = { backgroundColor: background, backgroundImage: background === 'transparent' ? undefined : 'none' };
 
   return <main className={`live-app player-app${fullWindow ? ' player-full' : ''}`} onDragEnter={onDrag} onDragOver={onDrag} onDragLeave={onDrag} onDrop={onDrop}>
-    <header className="live-header"><div><a href="../" aria-label={t.home}>Mesh Avatar Studio</a><h1>Mesh Avatar <span>{t.title}</span></h1></div>
+    <header className="live-header"><div><a href="../" aria-label={t.home}>Mesh Avatar Studio</a><h1>{language === 'ko' ? '메시 아바타 ' : 'Mesh Avatar '}<span>{t.title}</span></h1></div>
       <a className="player-language" href={otherLanguage} lang={language === 'ja' ? 'en' : 'ja'}>{t.otherLanguage}</a>
     </header>
     <p className="player-intro">{t.intro}</p>
@@ -232,7 +232,7 @@ export function PlayerApp({ language }: { language: PlayerLanguage }) {
         <input ref={fileInput} type="file" accept=".mavatar" hidden data-testid="player-file" onChange={event => { openFile(event.target.files?.[0]); event.target.value = ''; }} />
         {notice && <p role="alert" className="live-error" data-testid="player-notice">{t[notice]}</p>}
         <small>{t.dropHint}</small>
-        <small><a href={STUDIO_URL}>{t.makeOwn}</a></small>
+        <small><a href={language === 'ko' ? 'https://github.com/sigco3111/mesh-avatar-studio' : STUDIO_URL}>{t.makeOwn}</a></small>
       </section>
       <section><h2>{t.camera}</h2><label>{t.device}<select aria-label={t.camera} value={cameraId} disabled={cameraActive} onChange={event => setCameraId(event.target.value)}><option value="">{t.defaultDevice}</option>{devices.filter(device => device.kind === 'videoinput' && device.deviceId).map((device, i) => <option key={device.deviceId} value={device.deviceId}>{device.label || `${t.camera} ${i + 1}`}</option>)}</select></label>
         <div className="live-buttons"><button className="live-primary" disabled={!cameraActive && viewState !== 'ready'} onClick={() => {
