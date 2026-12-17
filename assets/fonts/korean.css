@@ -1,0 +1,13 @@
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./NotoSansKR-Hangul.woff') format('woff');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
+}
+html[lang='ko'] {
+  font-family: 'Noto Sans KR', system-ui, -apple-system, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
